@@ -2,7 +2,7 @@
 
 Webapp para o clube escolher o próximo livro. Cada pessoa vota no seu top 3 (3, 2 e 1 pontos). A página mostra quem já votou e quem falta. Os pontos e as cédulas só saem do banco quando a última pessoa votar.
 
-- **Página:** GitHub Pages, gratuito, na raiz do repositório
+- **Página:** GitHub Pages, gratuito, na pasta `docs/`
 - **Votos:** Supabase, plano gratuito. As tabelas `clube_*` ficam fechadas e a página só usa as funções `clube_*`, então dá para usar um projeto que você já tem.
 
 ## Como funciona
@@ -18,21 +18,21 @@ Webapp para o clube escolher o próximo livro. Cada pessoa vota no seu top 3 (3,
 ### 1. Supabase
 
 1. Abra o projeto e vá em **SQL Editor → New query**.
-2. Cole todo o conteúdo de `schema.sql` e clique em **Run**.
+2. Cole todo o conteúdo de `supabase/schema.sql` e clique em **Run**.
 3. Em **Project Settings → API Keys** (ou **API**), copie a **Project URL** e a chave **anon** ou **publishable**. Nunca use a `service_role` ou a secreta.
 
 ### 2. config.js
 
-Edite `config.js` com a URL e a chave do passo anterior. Essa chave é pública por natureza: o banco só aceita as funções da votação.
+Edite `docs/config.js` com a URL e a chave do passo anterior. Essa chave é pública por natureza: o banco só aceita as funções da votação.
 
 ### 3. GitHub Pages
 
-No repositório, vá em **Settings → Pages**. Em *Build and deployment*, escolha **Deploy from a branch**, branch `main`, pasta `/ (root)`, e clique em **Save**. Em um ou dois minutos o site fica em `https://<seu-usuario>.github.io/clube-do-livro/`.
+No repositório, vá em **Settings → Pages**. Em *Build and deployment*, escolha **Deploy from a branch**, branch `main`, pasta `/docs`, e clique em **Save**. Em um ou dois minutos o site fica em `https://<seu-usuario>.github.io/clube-do-livro/`.
 
 ## Observações
 
 - No plano gratuito, um projeto do Supabase sem nenhum acesso por 7 dias é pausado. Se isso acontecer, reative o projeto no painel. Os dados continuam lá.
-- Para testar localmente, sirva a pasta do projeto com qualquer servidor estático, por exemplo `npx serve .`.
+- Para testar localmente, sirva a pasta `docs` com qualquer servidor estático, por exemplo `npx serve docs`.
 
 ## Instalar como app
 
