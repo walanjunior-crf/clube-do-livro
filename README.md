@@ -1,8 +1,9 @@
 # Clube do livro
 
-Webapp para o clube escolher o próximo livro. Cada pessoa vota no seu top 3 (3, 2 e 1 pontos). A página mostra quem já votou e quem falta. Os pontos e as cédulas só saem do servidor quando a última pessoa votar.
+Webapp para o clube escolher o próximo livro. Cada pessoa vota no seu top 3 (3, 2 e 1 pontos). A página mostra quem já votou e quem falta. Os pontos e as cédulas só saem do banco quando a última pessoa votar.
 
-Roda de graça no Cloudflare Workers. Os votos ficam num Durable Object (SQLite), incluído no plano gratuito.
+- **Página:** GitHub Pages, gratuito, na pasta `docs/`
+- **Votos:** Supabase, plano gratuito. As tabelas `clube_*` ficam fechadas e a página só usa as funções `clube_*`, então dá para usar um projeto que você já tem.
 
 ## Como funciona
 
@@ -12,24 +13,26 @@ Roda de graça no Cloudflare Workers. Os votos ficam num Durable Object (SQLite)
 - Em **Organizar o clube**, com o código do organizador, dá para zerar os votos e abrir uma nova rodada, liberar o PIN de quem esqueceu e editar participantes e livros.
 - Empate: vence quem tiver mais votos em 1º lugar. Se continuar empatado, vence quem tiver mais votos em 2º lugar.
 
-## Publicar no Cloudflare (gratuito)
+## Configurar
 
-1. Crie uma conta em https://dash.cloudflare.com (não pede cartão).
-2. No menu, vá em **Compute (Workers) → Workers & Pages → Create → Import a repository**.
-3. Conecte sua conta do GitHub e escolha este repositório.
-4. Deixe as configurações como estão (o deploy usa `npx wrangler deploy`) e clique em **Deploy**.
-5. O endereço fica parecido com `https://clube-do-livro.<seu-usuario>.workers.dev`. Mande para os amigos.
+### 1. Supabase
 
-A cada `git push` na branch principal, o Cloudflare publica a nova versão sozinho. Os votos não se perdem.
+1. Abra o projeto e vá em **SQL Editor → New query**.
+2. Cole todo o conteúdo de `supabase/schema.sql` e clique em **Run**.
+3. Em **Project Settings → API Keys** (ou **API**), copie a **Project URL** e a chave **anon** ou **publishable**. Nunca use a `service_role` ou a secreta.
 
-## Rodar no computador
+### 2. config.js
 
-```bash
-npm install
-npm run dev
-```
+Edite `docs/config.js` com a URL e a chave do passo anterior. Essa chave é pública por natureza: o banco só aceita as funções da votação.
 
-Abre em http://localhost:8787.
+### 3. GitHub Pages
+
+No repositório, vá em **Settings → Pages**. Em *Build and deployment*, escolha **Deploy from a branch**, branch `main`, pasta `/docs`, e clique em **Save**. Em um ou dois minutos o site fica em `https://<seu-usuario>.github.io/clube-do-livro/`.
+
+## Observações
+
+- No plano gratuito, um projeto do Supabase sem nenhum acesso por 7 dias é pausado. Se isso acontecer, reative o projeto no painel. Os dados continuam lá.
+- Para testar localmente, sirva a pasta `docs` com qualquer servidor estático, por exemplo `npx serve docs`.
 
 ## Instalar como app
 
