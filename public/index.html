@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clube do livro</title>
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Votação do próximo livro do clube">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Clube do livro">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<section class="band">
+  <div class="wrap">
+    <h1 id="title">Qual livro o clube lê agora?</h1>
+    <p class="status" id="status" aria-live="polite">Carregando</p>
+    <div id="shelf"></div>
+    <div class="legend" id="legend"><span>1º lugar vale 3 pontos, 2º vale 2, 3º vale 1</span><span>Desempate: mais 1ºs lugares, depois mais 2ºs</span></div>
+  </div>
+</section>
+<section class="band"><div class="wrap" id="main"></div></section>
+<section class="band" id="adminBand" hidden><div class="wrap">
+  <details class="admin" id="admin"><summary>Organizar o clube</summary><div id="adminBody"></div></details>
+</div></section>
+<script src="/app.js"></script>
+</body>
+</html>
